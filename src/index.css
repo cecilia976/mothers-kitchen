@@ -485,9 +485,3 @@ ul, ol { list-style: none; }
     grid-template-columns: minmax(0, 1fr);
   }
 }
-
-@media (max-width: 640px) {
-  :root {
-    --header-height: 112px;
-  }
-}

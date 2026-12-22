@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
-import { Search, ShoppingBag, Menu as MenuIcon, X } from 'lucide-react';
+import { ShoppingBag, Menu as MenuIcon, X } from 'lucide-react';
 import './Header.css';
 
 const links = [
@@ -9,26 +9,16 @@ const links = [
   { to: '/menu', label: 'Menu' },
   { to: '/about', label: 'About Us' },
   { to: '/reviews', label: 'Reviews' },
-  { to: '/contact', label: 'Contact' },
 ];
 
 export default function Header() {
-  const [searchQuery, setSearchQuery] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
   const { itemCount } = useCart();
-  const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
-
-  const handleSearch = (e) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
-    }
-  };
 
   return (
     <header className="header" role="banner">
@@ -43,21 +33,7 @@ export default function Header() {
             {label}
           </NavLink>
         ))}
-        <NavLink to="/cart" className={({ isActive }) => isActive ? 'active' : ''}>Cart</NavLink>
       </nav>
-
-      <form className="header-search" onSubmit={handleSearch} role="search">
-        <Search size={18} className="header-search-icon" />
-        <input
-          type="search"
-          className="header-search-input"
-          placeholder="Search for delicious food & drinks..."
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          aria-label="Search for food"
-          id="header-search"
-        />
-      </form>
 
       <div className="header-right">
         <button
