@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
+import { ClipboardList, Utensils } from 'lucide-react';
 import FoodCard from '../../components/FoodCard/FoodCard';
 import { restaurants, foodItems } from '../../data/mockData';
 import { HiOutlineStar, HiOutlineClock, HiOutlineTruck, HiOutlineMapPin } from 'react-icons/hi2';
@@ -13,7 +14,7 @@ export default function RestaurantDetail() {
   if (!restaurant) {
     return (
       <div className="empty-state">
-        <span className="empty-state-icon">🍽️</span>
+        <Utensils className="empty-state-icon" aria-hidden="true" />
         <h3>Restaurant not found</h3>
       </div>
     );
@@ -41,7 +42,7 @@ export default function RestaurantDetail() {
 
       {restaurant.promo && (
         <div className="rd-promo-banner">
-          🎉 {restaurant.promo}
+          {restaurant.promo}
         </div>
       )}
 
@@ -52,7 +53,7 @@ export default function RestaurantDetail() {
         </div>
         {foods.length === 0 && (
           <div className="empty-state" style={{ padding: '48px 0' }}>
-            <span className="empty-state-icon">📋</span>
+            <ClipboardList className="empty-state-icon" aria-hidden="true" />
             <h3>Menu coming soon</h3>
             <p>This restaurant is preparing its menu.</p>
           </div>

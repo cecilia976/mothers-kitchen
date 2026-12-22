@@ -1,40 +1,26 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { Search, ShoppingBag, Menu as MenuIcon, X } from 'lucide-react';
 import './Header.css';
 
-export default function Header({ onCartToggle }) {
+const links = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/menu', label: 'Menu' },
+  { to: '/about', label: 'About Us' },
+  { to: '/reviews', label: 'Reviews' },
+  { to: '/contact', label: 'Contact' },
+];
+
+export default function Header() {
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
   const { itemCount } = useCart();
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
     setMobileOpen(false);
-  }, [location.pathname]);
-
-  useEffect(() => {
-    if (location.pathname !== '/') {
-      setActiveSection(location.pathname === '/menu' ? 'menu' : 'home');
-      return undefined;
-    }
-
-    const sectionIds = ['home', 'menu', 'about', 'reviews', 'contact'];
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter(entry => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActiveSection(visible.target.id);
-    }, { rootMargin: '-25% 0px -55% 0px', threshold: [0.15, 0.4, 0.7] });
-
-    sectionIds.forEach(id => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
-    return () => observer.disconnect();
   }, [location.pathname]);
 
   const handleSearch = (e) => {
@@ -44,57 +30,20 @@ export default function Header({ onCartToggle }) {
     }
   };
 
-  const handleSection = (section) => {
-    setActiveSection(section);
-    setMobileOpen(false);
-    if (section === 'home') {
-      navigate('/');
-      window.setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 50);
-      return;
-    }
-    if (section === 'menu') {
-      if (location.pathname !== '/') {
-        navigate('/');
-        window.setTimeout(() => document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-      } else {
-        document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      return;
-    }
-    if (location.pathname !== '/') {
-      navigate('/');
-      window.setTimeout(() => document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-    } else {
-      document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
-  const links = [
-    ['home', 'Home'],
-    ['menu', 'Menu'],
-    ['about', 'About Us'],
-    ['reviews', 'Reviews'],
-    ['contact', 'Contact'],
-  ];
-
   return (
     <header className="header" role="banner">
-      <button className="header-brand" onClick={() => navigate('/')} aria-label="Mother's Kitchen home">
+      <Link className="header-brand" to="/" aria-label="Mother's Kitchen home">
         <img src="/logo.png" alt="" className="header-brand-logo" />
         <span>Mother's Kitchen</span>
-      </button>
+      </Link>
 
       <nav className="header-nav" aria-label="Customer navigation">
-        {links.map(([section, label]) => (
-          <button
-            key={section}
-            className={activeSection === section ? 'active' : ''}
-            aria-current={activeSection === section ? 'location' : undefined}
-            onClick={() => handleSection(section)}
-          >
+        {links.map(({ to, label, end }) => (
+          <NavLink key={to} to={to} end={end} className={({ isActive }) => isActive ? 'active' : ''}>
             {label}
-          </button>
+          </NavLink>
         ))}
+        <NavLink to="/cart" className={({ isActive }) => isActive ? 'active' : ''}>Cart</NavLink>
       </nav>
 
       <form className="header-search" onSubmit={handleSearch} role="search">
@@ -119,27 +68,31 @@ export default function Header({ onCartToggle }) {
         >
           {mobileOpen ? <X size={20} /> : <MenuIcon size={20} />}
         </button>
-        <button
+        <Link
           className="header-icon-btn"
-          onClick={onCartToggle}
+          to="/cart"
           aria-label={`Shopping cart with ${itemCount} items`}
         >
           <ShoppingBag size={20} />
           {itemCount > 0 && <span className="header-badge">{itemCount}</span>}
-        </button>
+        </Link>
       </div>
       {mobileOpen && (
         <nav className="header-mobile-nav" aria-label="Mobile navigation">
-          {links.map(([section, label]) => (
-            <button
-              key={section}
-              className={activeSection === section ? 'active' : ''}
-              aria-current={activeSection === section ? 'location' : undefined}
-              onClick={() => handleSection(section)}
+          {links.map(({ to, label, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) => isActive ? 'active' : ''}
+              onClick={() => setMobileOpen(false)}
             >
               {label}
-            </button>
+            </NavLink>
           ))}
+          <NavLink to="/cart" className={({ isActive }) => isActive ? 'active' : ''} onClick={() => setMobileOpen(false)}>
+            Cart{itemCount > 0 ? ` (${itemCount})` : ''}
+          </NavLink>
         </nav>
       )}
     </header>

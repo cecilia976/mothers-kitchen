@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { Search as SearchIcon } from 'lucide-react';
 import RestaurantCard from '../../components/RestaurantCard/RestaurantCard';
 import { restaurants } from '../../data/mockData';
 import { HiOutlineMagnifyingGlass, HiOutlineAdjustmentsHorizontal } from 'react-icons/hi2';
@@ -56,7 +57,7 @@ export default function Restaurants() {
       </div>
       {filtered.length === 0 && (
         <div className="empty-state">
-          <span className="empty-state-icon">🔍</span>
+          <SearchIcon className="empty-state-icon" aria-hidden="true" />
           <h3>No restaurants found</h3>
           <p>Try adjusting your search or filters</p>
         </div>

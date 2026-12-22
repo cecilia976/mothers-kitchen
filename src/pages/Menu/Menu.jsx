@@ -1,17 +1,30 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import FoodCard from '../../components/FoodCard/FoodCard';
 import { foodItems, drinkItems, foodCategories, drinkCategories } from '../../data/mockData';
 import { Search, Filter, Coffee, Utensils } from 'lucide-react';
 import './Menu.css';
 
-export default function Menu({ embedded = false }) {
-  const [activeTab, setActiveTab] = useState('food'); // 'food' or 'drinks'
-  const [activeCategory, setActiveCategory] = useState('all');
+export default function Menu() {
+  const [searchParams] = useSearchParams();
+  const requestedCategory = searchParams.get('category') || 'all';
+  const initialDrinkCategory = drinkCategories.some(category => category.slug === requestedCategory);
+  const [activeTab, setActiveTab] = useState(initialDrinkCategory ? 'drinks' : 'food');
+  const [activeCategory, setActiveCategory] = useState(requestedCategory);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('popular'); // popular, price-low, price-high
 
   const items = activeTab === 'food' ? foodItems : drinkItems;
   const categories = activeTab === 'food' ? foodCategories : drinkCategories;
+
+  useEffect(() => {
+    setActiveCategory(requestedCategory);
+    if (drinkCategories.some(category => category.slug === requestedCategory)) {
+      setActiveTab('drinks');
+    } else if (foodCategories.some(category => category.slug === requestedCategory)) {
+      setActiveTab('food');
+    }
+  }, [requestedCategory]);
 
   const filteredItems = useMemo(() => {
     let result = [...items];
@@ -39,20 +52,11 @@ export default function Menu({ embedded = false }) {
   }, [items, activeCategory, searchQuery, sortBy]);
 
   return (
-    <section className={`menu-page ${embedded ? 'menu-page--embedded' : 'animate-fade-in'}`} id={embedded ? 'menu' : undefined}>
+    <section className="menu-page animate-fade-in">
       <div className="menu-header">
-        {embedded ? (
-          <>
-            <span className="menu-eyebrow">Explore our menu</span>
-            <h2 className="menu-heading">Good food for every craving</h2>
-            <p className="page-subtitle">Handcrafted dishes and refreshing beverages</p>
-          </>
-        ) : (
-          <>
-            <h1 className="page-title">Our Menu</h1>
-            <p className="page-subtitle">Handcrafted dishes and refreshing beverages</p>
-          </>
-        )}
+        <span className="menu-eyebrow">Explore our menu</span>
+        <h1 className="menu-heading">Good food for every craving</h1>
+        <p className="page-subtitle">Handcrafted dishes and refreshing beverages</p>
       </div>
 
       <div className="menu-tabs">

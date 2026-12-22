@@ -21,11 +21,12 @@ export default function FoodCard({ food, type = 'food' }) {
   };
 
   const handleClick = () => {
-    navigate(`/${type}/${food.id}`);
+    const routeType = type === 'drinks' ? 'drink' : type;
+    navigate(`/${routeType}/${food.id}`);
   };
 
   return (
-    <article className="food-card" onClick={handleClick} tabIndex={0} aria-label={`View ${food.name}`}>
+    <article className="food-card">
       <div className="food-card-image-wrap">
         <img
           src={food.image || '/logo.png'}
@@ -46,18 +47,12 @@ export default function FoodCard({ food, type = 'food' }) {
             </span>
           )}
         </div>
-        <button
-          className="food-card-add-btn"
-          onClick={handleAdd}
-          aria-label={`Add ${food.name} to cart`}
-          id={`add-food-${food.id}`}
-        >
-          <Plus size={20} />
-        </button>
       </div>
 
       <div className="food-card-body">
-        <h3 className="food-card-name">{food.name}</h3>
+        <button className="food-card-name-link" onClick={handleClick}>
+          <h3 className="food-card-name">{food.name}</h3>
+        </button>
         <p className="food-card-description">{food.description}</p>
         <div className="food-card-footer">
           <div className="food-card-price">
@@ -66,11 +61,19 @@ export default function FoodCard({ food, type = 'food' }) {
               <span className="food-card-price-original">${food.originalPrice.toFixed(2)}</span>
             )}
           </div>
-          <div className="food-card-rating">
+          <div className="food-card-rating" aria-label={`${food.rating} out of 5 stars`}>
             <Star size={14} className="food-card-rating-icon" />
             {food.rating}
           </div>
         </div>
+        <button
+          className="food-card-add-btn"
+          onClick={handleAdd}
+          aria-label={`Add ${food.name} to cart`}
+          id={`add-food-${food.id}`}
+        >
+          <Plus size={17} /> Add to Cart
+        </button>
       </div>
     </article>
   );

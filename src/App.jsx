@@ -1,50 +1,49 @@
-import { useState, useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
-import Header from './components/Header/Header';
-import CartPanel from './components/CartPanel/CartPanel';
+import { useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import BottomNav from './components/BottomNav/BottomNav';
+import Footer from './components/Footer/Footer';
+import Header from './components/Header/Header';
 import ToastContainer from './components/Toast/Toast';
-
+import About from './pages/About/About';
+import Cart from './pages/Cart/Cart';
+import Contact from './pages/Contact/Contact';
 import Home from './pages/Home/Home';
-import Menu from './pages/Menu/Menu';
 import ItemDetail from './pages/ItemDetail/ItemDetail';
+import Menu from './pages/Menu/Menu';
+import Reviews from './pages/Reviews/Reviews';
 import Search from './pages/Search/Search';
-import { Navigate } from 'react-router-dom';
 
 function App() {
-  const [isCartOpen, setCartOpen] = useState(false);
   const location = useLocation();
 
-  // Close sidebars on route change
   useEffect(() => {
-    setCartOpen(false);
+    window.scrollTo(0, 0);
   }, [location.pathname]);
 
   return (
     <div className="app-container">
       <div className="main-layout">
-        <Header onCartToggle={() => setCartOpen(true)} />
-        <main className={`content-area ${location.pathname === '/' ? 'home-content-area' : ''}`}>
+        <Header />
+        <main className="content-area">
           <div className="container-fluid">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/menu" element={<Menu />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/reviews" element={<Reviews />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/cart" element={<Cart />} />
+              <Route path="/checkout" element={<Navigate to="/cart" replace />} />
               <Route path="/food/:id" element={<ItemDetail type="food" />} />
               <Route path="/drink/:id" element={<ItemDetail type="drink" />} />
-              <Route path="/checkout" element={<Navigate to="/" replace />} />
               <Route path="/search" element={<Search />} />
-              <Route path="/login" element={<Navigate to="/" replace />} />
-              <Route path="/register" element={<Navigate to="/" replace />} />
-              <Route path="/profile" element={<Navigate to="/" replace />} />
-              <Route path="/favorites" element={<Navigate to="/menu" replace />} />
-              <Route path="/orders" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </div>
         </main>
-        <BottomNav onCartToggle={() => setCartOpen(true)} />
+        <Footer />
+        <BottomNav />
       </div>
-      <CartPanel isOpen={isCartOpen} onClose={() => setCartOpen(false)} />
-
       <ToastContainer />
 
       <style jsx="true">{`
@@ -62,8 +61,8 @@ function App() {
 
         .content-area {
           flex: 1;
+          width: 100%;
           padding: var(--space-8);
-          padding-bottom: 100px;
         }
 
         .container-fluid {
@@ -72,28 +71,11 @@ function App() {
           width: 100%;
         }
 
-        @media (max-width: 1024px) {
-        }
-
         @media (max-width: 768px) {
           .content-area {
-            padding: var(--space-4);
-            padding-bottom: 100px;
+            padding: var(--space-6) var(--space-4);
+            padding-bottom: 96px;
           }
-        }
-
-        .content-area.home-content-area {
-          padding-top: 0;
-          padding-bottom: 0;
-          display: flex;
-          flex-direction: column;
-          overflow-x: clip;
-        }
-
-        .home-content-area > .container-fluid {
-          display: flex;
-          flex: 1;
-          flex-direction: column;
         }
       `}</style>
     </div>
