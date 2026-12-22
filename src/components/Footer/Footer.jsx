@@ -6,6 +6,9 @@ import './Footer.css';
 export default function Footer() {
   return (
     <footer className="site-footer">
+      <svg className="site-footer-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 64H1440V18C1200 50 1020 55 760 39C500 23 250 20 0 43Z" fill="#5f1822" />
+      </svg>
       <div className="site-footer-inner">
         <div className="site-footer-brand">
           <img src="/logo.png" alt="" className="site-footer-logo" />
