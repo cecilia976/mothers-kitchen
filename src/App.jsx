@@ -24,7 +24,7 @@ function App() {
     <div className="app-container">
       <div className="main-layout">
         <Header />
-        <main className="content-area">
+        <main className={location.pathname === '/' ? 'content-area landing-content-area' : 'content-area'}>
           <div className="container-fluid">
             <Routes>
               <Route path="/" element={<Home />} />
@@ -63,6 +63,23 @@ function App() {
           flex: 1;
           width: 100%;
           padding: var(--space-8);
+        }
+
+        .content-area.landing-content-area {
+          display: flex;
+          flex-direction: column;
+          padding: 0;
+        }
+
+        .landing-content-area > .container-fluid {
+          display: flex;
+          flex: 1;
+          flex-direction: column;
+          max-width: none;
+        }
+
+        .landing-content-area .hero-banner {
+          flex: 1;
         }
 
         .container-fluid {
