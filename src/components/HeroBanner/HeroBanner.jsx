@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Utensils } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import './HeroBanner.css';
 
 export default function HeroBanner() {
@@ -16,7 +16,6 @@ export default function HeroBanner() {
       </div>
       
       <div className="hero-banner-content">
-        <span className="hero-banner-chip"><Utensils size={14} /> Mother's Kitchen</span>
         <h1 className="hero-banner-title">
           Every Meal<br />
           Feels Like <span className="text-highlight">Home.</span>
